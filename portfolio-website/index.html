@@ -1,0 +1,792 @@
+<!-- 文件: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chen Junxi | Digital Artist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0a0a0a;
+            --secondary-color: #1a1a1a;
+            --accent-color: #6c63ff;
+            --text-color: #f0f0f0;
+            --text-secondary: #aaa;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Home Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(26, 26, 26, 0.8)), url('images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #6c63ff, #9d4edd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            background-color: #5a52d5;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .cta-button.secondary {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+        }
+        
+        .cta-button.secondary:hover {
+            background-color: rgba(108, 99, 255, 0.1);
+        }
+        
+        /* Common Section Styles */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* About Section */
+        #about {
+            background-color: var(--secondary-color);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+        
+        .cv-download {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .cv-download i {
+            margin-right: 8px;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+        
+        .project-description {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            flex-grow: 1;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tech-tag {
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--accent-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .project-link {
+            color: var(--accent-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .project-link i {
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+        
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Contact Section */
+        #contact {
+            background-color: var(--secondary-color);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(108, 99, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Placeholder Sections */
+        .placeholder-section {
+            text-align: center;
+            padding: 60px 0;
+            color: var(--text-secondary);
+        }
+        
+        .placeholder-section i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">CHEN JUNXI</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">Artist Statement</a></li>
+                    <li><a href="index.html#projects">Projects</a></li>
+                    <li><a href="index.html#exhibitions">Exhibitions</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Emotional Archaeology</h1>
+                <p class="hero-tagline">Excavating fragments of human experience in digital soil</p>
+                <p class="hero-description">
+                    My creation is an "Emotional archaeology" conducted in digital soil. I use code, algorithms, and interactive systems as tools to continuously excavate and visualize those fragments of contemporary human experience—emotions, memories, loneliness, and identity—reformed by technological life.
+                </p>
+                <div>
+                    <a href="#projects" class="cta-button">Explore Projects</a>
+                    <a href="#about" class="cta-button secondary">Artist Statement</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Artist Statement</h2>
+            <p class="section-subtitle">Observing the tremor of human nature through technology as a microscope</p>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/artist-portrait.jpg" alt="Chen Junxi - Digital Artist">
+                </div>
+                <div class="about-text">
+                    <h3>Chen Junxi | Digital Artist</h3>
+                    <p>
+                        My creation is an "Emotional archaeology" conducted in digital soil. I use code, algorithms, and interactive systems as tools to continuously excavate and visualize those fragments of contemporary human experience—emotions, memories, loneliness, and identity—reformed by technological life.
+                    </p>
+                    <p>
+                        In "Emotion Recognition," I transform facial recognition into a poetic mirror, reflecting on how "emotions" are quantified and reproduced in the surveillance era. "Catching the Ghost" explores the existence and disappearance of data bodies through AI-generated virtual images and trajectories. Meanwhile, "Lonely Ballroom" and "Chimera" together constitute metaphors for digital interpersonal relationships: the former depicts the alienation spectrum in connection, while the latter invites viewers to personally deconstruct and recombine identities, experiencing the flow and hybridization of selves in digital contexts.
+                    </p>
+                    <p>
+                        My focus is on the sensory experience mediated by technology. My work is not about technology itself, but about observing human nature trembling through technology as a microscope. I try to construct scenes that make invisible inner landscapes tangible, playable, and thinkable, evoking in the instant of interaction a tender awareness of our own situation. My practice is always asking: How do we feel under the gaze of algorithms? How do we exist in the flood of data?
+                    </p>
+                    <a href="#" class="cv-download"><i class="fas fa-download"></i> Download CV (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Selected Projects</h2>
+            <p class="section-subtitle">Exploring the intersection of emotion, memory, and technology in digital contexts</p>
+            
+            <div class="projects-grid">
+                <!-- Project 1: Chimera -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/chimera/chimera-thumb.jpg" alt="Chimera - Interactive Artwork">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Chimera</h3>
+                        <p class="project-description">
+                            An interactive artwork based on "Synthesis Beasts" and "Scientific Freaks" created for inspiration. Photos of different animals that people are familiar with are artificially dismantled and pieced together to represent the process of deconstructing and reconstructing familiar things.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Processing</span>
+                            <span class="tech-tag">AI Generation</span>
+                            <span class="tech-tag">Deconstruction</span>
+                        </div>
+                        <a href="project-chimera.html" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Lonely Ballroom -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/ballroom/ballroom-thumb.jpg" alt="Lonely Ballroom - Digital Visual Art">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Lonely Ballroom</h3>
+                        <p class="project-description">
+                            Using the digital visual language of "holograms" and "particle effects" to convey a contemporary emotion and state of being. Exploring the profound loneliness experienced by individuals in what seems to be the most bustling and connected environment.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Processing</span>
+                            <span class="tech-tag">Particle System</span>
+                            <span class="tech-tag">Interactive Design</span>
+                        </div>
+                        <a href="project-lonely-ballroom.html" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Catching the Ghost -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/ghost/ghost-thumb.jpg" alt="Catching the Ghost - Digital Interactive Art">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Catching the Ghost</h3>
+                        <p class="project-description">
+                            A digital interactive artwork presented as an AI-generated translucent ghost model dancing in the dark, its trajectory marked and tracked in real time by striking red lines. Exploring those ubiquitous yet elusive existences in the digital age.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">TouchDesigner</span>
+                            <span class="tech-tag">AI Models</span>
+                            <span class="tech-tag">Real-time Tracking</span>
+                        </div>
+                        <a href="project-catching-ghost.html" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Project 4: Emotion Recognition -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/emotion/emotion-thumb.jpg" alt="Emotion Recognition - Interactive Installation">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Emotion Recognition</h3>
+                        <p class="project-description">
+                            Transforming facial recognition into a poetic mirror, reflecting on how "emotions" are quantified and reproduced in the surveillance era. Exploring what remains of our "inner self" when the most elusive emotions are analyzed by algorithms.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">TensorFlow.js</span>
+                            <span class="tech-tag">Face-api.js</span>
+                            <span class="tech-tag">Data Visualization</span>
+                        </div>
+                        <a href="project-emotion-recognition.html" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exhibitions Section -->
+    <section id="exhibitions" class="placeholder-section">
+        <div class="container">
+            <i class="fas fa-calendar-alt"></i>
+            <h2 class="section-title">Exhibitions / Performances / Screenings</h2>
+            <p class="section-subtitle">This section is under development and will be updated soon</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-subtitle">Open to collaborations, exhibition invitations, or academic exchanges</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h3>Chen Junxi</h3>
+                            <p>Digital Artist | DMA1 Student</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+86 13405950235</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>chenjunxi.art@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Send Message</h3>
+                    <form id="contactForm" style="margin-top: 20px;">
+                        <input type="text" placeholder="Your Name" style="width: 100%; padding: 12px; margin-bottom: 15px; background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; color: white;">
+                        <input type="email" placeholder="Email Address" style="width: 100%; padding: 12px; margin-bottom: 15px; background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; color: white;">
+                        <textarea placeholder="Your Message" rows="5" style="width: 100%; padding: 12px; margin-bottom: 15px; background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; color: white;"></textarea>
+                        <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px;">CHEN JUNXI</div>
+            <p>Emotional Archaeology | Digital Art Practice</p>
+            <div class="copyright">
+                &copy; 2023 Chen Junxi. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will respond as soon as possible.');
+            this.reset();
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

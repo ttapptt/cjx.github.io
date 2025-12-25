@@ -1,0 +1,397 @@
+<!-- 文件: project-lonely-ballroom.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonely Ballroom | Chen Junxi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0a0a0a;
+            --secondary-color: #1a1a1a;
+            --accent-color: #6c63ff;
+            --text-color: #f0f0f0;
+            --text-secondary: #aaa;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .back-button i {
+            margin-right: 8px;
+        }
+        
+        .back-button:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Project Page Content */
+        .project-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(26, 26, 26, 0.9)), url('images/projects/ballroom/ballroom-1.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .project-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #6c63ff, #9d4edd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .project-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+        }
+        
+        .project-content {
+            padding: 80px 0;
+        }
+        
+        .project-section {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .project-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .project-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .project-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        
+        .tech-tag {
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .project-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .nav-button i {
+            margin: 0 8px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .project-title {
+                font-size: 2.5rem;
+            }
+            
+            .project-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .project-nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">CHEN JUNXI</a>
+                <a href="index.html#projects" class="back-button"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Project Page Content -->
+    <section class="project-hero">
+        <div class="container">
+            <h1 class="project-title">Lonely Ballroom</h1>
+            <p class="project-subtitle">Using the digital visual language of "holograms" and "particle effects" to convey a contemporary emotion and state of being in the social media era</p>
+            <div class="tech-tags">
+                <span class="tech-tag">Processing</span>
+                <span class="tech-tag">Particle System</span>
+                <span class="tech-tag">Interactive Design</span>
+                <span class="tech-tag">Visual Art</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-content">
+        <div class="container">
+            <div class="project-section">
+                <h2 class="section-title">Project Overview</h2>
+                <p>
+                    The name "Lonely Ballroom" itself is a powerful metaphor, and I use the digital visual language of "holograms" and "particle effects" to convey a contemporary emotion and state of being.
+                </p>
+                <p>
+                    <strong>Ballroom</strong>: Traditionally, it symbolizes socializing, revelry, rhythm, crowds, and intimate contact. It is the point of explosion of collective energy.
+                </p>
+                <p>
+                    <strong>Loneliness</strong>: An internal, alienated state, unable to fully integrate.
+                </p>
+                <p>
+                    This juxtaposition of "lonely ballroom" points directly to the central theme of this work—the profound loneliness experienced by individuals in what seems to be the most bustling and connected environment. This accurately maps a common feeling in the contemporary social media era, online parties, or large-city life: the body or data is in the crowd, but the spirit is out of place.
+                </p>
+            </div>
+
+            <div class="project-section">
+                <h2 class="section-title">The Visual Language of Light Effects</h2>
+                <p>
+                    <strong>Environment building</strong>: Set up a dark canvas in Processing to simulate a ballroom background. The darkness provides visual contrast and symbolizes the void of digital space.
+                </p>
+                <p>
+                    <strong>Particle Generation</strong>: Draw a large number of tiny particles as dancers, simulating scattered light with low transparency and random motion. Each particle represents an individual entity, maintaining its uniqueness within the collective.
+                </p>
+                <p>
+                    <strong>Groups and Interactions</strong>: Create groups composed of multiple dancer objects. Trigger changes in aperture size, color, or number of particles to form visual feedback by detecting the distance between a mouse or dancer.
+                </p>
+                <p>
+                    <strong>Dynamic rendering</strong>: Each frame is covered with a semi-transparent rectangle over the old frame (creating a trail/shadow), and then all the dancers and particles are updated and drawn, forming a dynamic light trail and blurred atmosphere.
+                </p>
+                <p>
+                    <strong>Technical Summary</strong>: Vector motion to control the main body of the halo, particle system to generate halos and trajectories, distance detection to drive interactions, and transparency overlay techniques to create an overall light fog atmosphere.
+                </p>
+                <p>
+                    <strong>Change the lighting effect at will based on time or manually pressing buttons</strong>: The system allows for dynamic manipulation of visual parameters, creating an evolving visual experience.
+                </p>
+            </div>
+
+            <div class="project-section">
+                <h2 class="section-title">Technical Implementation</h2>
+                <p>
+                    - <strong>Processing Programming</strong>: The work was created entirely using the Processing programming environment, taking full advantage of its graphics processing and animation capabilities.
+                </p>
+                <p>
+                    - <strong>Particle System</strong>: A complex particle system was implemented, with each particle having an independent lifecycle, movement trajectory, and visual properties.
+                </p>
+                <p>
+                    - <strong>Interactive Design</strong>: Real-time interaction between the audience and the work is achieved through mouse position and movement speed detection. The audience's participation directly affects particle behavior and visual effects.
+                </p>
+                <p>
+                    - <strong>Dynamic Light Effects</strong>: Change the lighting effect at will based on time or manually pressing buttons, creating a rich and varied light and shadow experience.
+                </p>
+            </div>
+
+            <div class="project-section">
+                <h2 class="section-title">Project Documentation</h2>
+                <div class="project-images">
+                    <div class="project-image">
+                        <img src="images/projects/ballroom/ballroom-1.jpg" alt="Lonely Ballroom - Particle System Overview">
+                    </div>
+                    <div class="project-image">
+                        <img src="images/projects/ballroom/ballroom-2.jpg" alt="Lonely Ballroom - Light Trail Details">
+                    </div>
+                    <div class="project-image">
+                        <img src="images/projects/ballroom/ballroom-3.jpg" alt="Lonely Ballroom - Interactive Interface">
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-section">
+                <h2 class="section-title">Conceptual Framework</h2>
+                <p>
+                    "Lonely Ballroom" explores the paradoxical nature of human relationships in the digital age. In an era of unprecedented social media and digital connectivity, we seem more "connected" than ever before, but these connections often lack depth and genuine emotional exchange. The work presents this paradox through visual metaphor: in what appears to be a lively ballroom, each "dancer" (particle) dances alone, close to others but unable to truly connect.
+                </p>
+                <p>
+                    The interactive design of the work further reinforces this theme. When the audience attempts to "interact" with particles, the particles respond, but these responses are programmatic and limited. This reflects human-machine relationships in digital interaction: our "interactions" with algorithms and interfaces often trigger preset patterns rather than achieving true mutual understanding.
+                </p>
+                <p>
+                    "Lonely Ballroom" ultimately invites viewers to reflect: in the age of digital connection, what constitutes genuine social interaction? As more of our interactions occur on screens, have we lost some more essential capacity for connection? The work does not provide simple answers but creates a space for viewers to contemplate these questions through aesthetic experience.
+                </p>
+            </div>
+
+            <div class="project-nav">
+                <a href="project-chimera.html" class="nav-button"><i class="fas fa-arrow-left"></i> Previous: Chimera</a>
+                <a href="project-catching-ghost.html" class="nav-button">Next: Catching the Ghost <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px; font-size: 1.5rem;">CHEN JUNXI</div>
+            <p>Emotional Archaeology | Digital Art Practice</p>
+            <div class="copyright">
+                &copy; 2023 Chen Junxi. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.project-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                section.style.opacity = 0;
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
